@@ -8,7 +8,7 @@
     name="description"
     content="Jogue direto no navegador os jogos de tabuleiro criados por Ênyo Saldanha — como ÍMPAR e Zero Two Five."
   />
-  <meta name="theme-color" content="#F7F3EB" />
+  <meta name="theme-color" content="#FFFBF0" />
   <meta property="og:title" content="Mundo do Tabuleiro" />
   <meta
     property="og:description"
@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="./css/style.css" />
@@ -33,7 +33,7 @@
     <header class="site-header">
       <div class="container header-inner">
         <a href="#topo" class="brand" aria-label="Mundo do Tabuleiro — Início">
-          <img src="./assets/favicon.svg" alt="" class="brand__icon" width="36" height="36" />
+          <img src="./assets/favicon.svg" alt="" class="brand__icon" width="38" height="38" />
           <div class="brand__text">
             <span class="brand__name" translate="no">Mundo do Tabuleiro</span>
             <span class="brand__domain" translate="no">mundodotabuleiro.com.br</span>
@@ -56,7 +56,12 @@
               Jogos autorais de Ênyo Saldanha direto no navegador — contra a IA, na mesma mesa ou online.
             </p>
           </div>
+
           <div class="intro-strip__meta">
+            <svg class="intro-deco" width="44" height="34" viewBox="0 0 44 34" fill="none" aria-hidden="true">
+              <polygon points="14,3 27,27 1,27" fill="#00AEEF" stroke="#121212" stroke-width="2.6" stroke-linejoin="round" />
+              <circle cx="33" cy="20" r="8.5" fill="#F24C9A" stroke="#121212" stroke-width="2.6" />
+            </svg>
             <span id="games-count-pill" class="count-pill">2 jogos disponíveis</span>
           </div>
         </div>
@@ -71,6 +76,8 @@
       <section id="sobre" class="about-section" aria-labelledby="about-heading">
         <div class="container">
           <div class="about-card">
+            <div class="about-card__stripe" aria-hidden="true"></div>
+
             <figure class="about-card__figure">
               <div class="about-card__photo-wrap">
                 <img
@@ -82,11 +89,11 @@
                   loading="lazy"
                 />
               </div>
-              <figcaption class="about-card__caption">DOFF — Expositor</figcaption>
+              <figcaption class="about-card__caption">DOFF · Expositor</figcaption>
             </figure>
 
             <div class="about-card__content">
-              <p class="about-card__kicker">Sobre o criador</p>
+              <span class="about-card__kicker">Sobre o criador</span>
               <h2 id="about-heading" class="about-card__title" translate="no">Ênyo Saldanha</h2>
               <p class="about-card__text">
                 O <strong translate="no">Mundo do Tabuleiro</strong> reúne as versões digitais dos jogos
@@ -101,13 +108,13 @@
                   rel="noopener noreferrer"
                   class="btn btn--instagram"
                 >
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
                     <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
                     <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
                   </svg>
                   <span>Seguir <span translate="no">@enyo.bg</span></span>
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M7 17 17 7" />
                     <path d="M7 7h10v10" />
                   </svg>
@@ -149,7 +156,7 @@
     <header class="stage-toolbar">
       <div class="stage-toolbar__left">
         <button id="btn-back-home" type="button" class="tool-btn tool-btn--ghost" aria-label="Voltar aos jogos">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="m15 18-6-6 6-6" />
           </svg>
           <span class="tool-btn__label-back">Voltar aos jogos</span>
@@ -173,7 +180,7 @@
           aria-expanded="false"
           aria-controls="rules-drawer"
         >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
             <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
           </svg>
@@ -181,7 +188,7 @@
         </button>
 
         <button id="btn-fullscreen" type="button" class="tool-btn tool-btn--primary" aria-pressed="false">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M8 3H5a2 2 0 0 0-2 2v3" />
             <path d="M21 8V5a2 2 0 0 0-2-2h-3" />
             <path d="M3 16v3a2 2 0 0 0 2 2h3" />
@@ -197,7 +204,7 @@
           title="Copiar link do jogo"
           aria-label="Copiar link do jogo"
         >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
             <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
           </svg>
@@ -210,7 +217,7 @@
           title="Recarregar jogo"
           aria-label="Recarregar jogo"
         >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
             <path d="M3 3v5h5" />
           </svg>
@@ -225,7 +232,7 @@
           title="Abrir jogo em nova aba"
           aria-label="Abrir jogo em nova aba"
         >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
             <polyline points="15 3 21 3 21 9" />
             <line x1="10" y1="14" x2="21" y2="3" />
@@ -287,7 +294,7 @@
             title="Fechar regras"
             aria-label="Fechar painel de regras"
           >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M18 6 6 18" />
               <path d="m6 6 12 12" />
             </svg>
@@ -304,7 +311,7 @@
             rel="noopener"
             class="btn btn--primary btn--full"
           >
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
               <polyline points="14 2 14 8 20 8" />
               <line x1="16" y1="13" x2="8" y2="13" />

@@ -5,11 +5,11 @@
 
   const ICONS = {
     play: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>',
-    book: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
-    users: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
-    clock: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
-    badge: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></svg>',
-    cube: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>'
+    book: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
+    users: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+    clock: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+    badge: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></svg>',
+    cube: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>'
   };
 
   const el = {
@@ -118,9 +118,9 @@
       const cards = cover.cards || [];
       const tokens = cover.tokens || [];
       return `
-        <div class="art-stage art-stage--collage">
+        <div class="art-stage art-stage--collage" data-tilt-stage>
           <span class="art-badge">${escapeHtml(game.highlight || 'Jogo de cartas')}</span>
-          <div class="collage-fan" aria-hidden="true">
+          <div class="box-3d-rig" aria-hidden="true">
             ${cards[0] ? `<img src="${escapeHtml(cards[0])}" alt="" class="collage-card collage-card--left" width="224" height="314" fetchpriority="high" />` : ''}
             ${cards[1] ? `<img src="${escapeHtml(cards[1])}" alt="" class="collage-card collage-card--center" width="224" height="314" fetchpriority="high" />` : ''}
             ${cards[2] ? `<img src="${escapeHtml(cards[2])}" alt="" class="collage-card collage-card--right" width="224" height="314" fetchpriority="high" />` : ''}
@@ -128,6 +128,7 @@
             ${tokens[1] ? `<img src="${escapeHtml(tokens[1])}" alt="" class="collage-token collage-token--2" width="96" height="96" fetchpriority="high" />` : ''}
             ${tokens[2] ? `<img src="${escapeHtml(tokens[2])}" alt="" class="collage-token collage-token--5" width="96" height="96" fetchpriority="high" />` : ''}
           </div>
+          <div class="box-3d-glare" aria-hidden="true"></div>
           <span class="art-play-hint">${ICONS.play}<span>Abrir mesa</span></span>
         </div>
       `;
@@ -135,32 +136,38 @@
 
     if (cover.type === 'product') {
       return `
-        <div class="art-stage art-stage--product">
+        <div class="art-stage art-stage--product" data-tilt-stage>
           <span class="art-badge">${escapeHtml(game.highlight || 'Jogo de tabuleiro')}</span>
-          <img
-            src="${escapeHtml(cover.src || '')}"
-            alt="${escapeHtml(cover.alt || game.title)}"
-            class="art-product-img"
-            width="${escapeHtml(imgW)}"
-            height="${escapeHtml(imgH)}"
-            fetchpriority="high"
-          />
+          <div class="box-3d-rig box-3d-rig--product">
+            <img
+              src="${escapeHtml(cover.src || '')}"
+              alt="${escapeHtml(cover.alt || game.title)}"
+              class="art-product-img"
+              width="${escapeHtml(imgW)}"
+              height="${escapeHtml(imgH)}"
+              fetchpriority="high"
+            />
+          </div>
+          <div class="box-3d-glare" aria-hidden="true"></div>
           <span class="art-play-hint">${ICONS.play}<span>Abrir mesa</span></span>
         </div>
       `;
     }
 
     return `
-      <div class="art-stage art-stage--box">
+      <div class="art-stage art-stage--box" data-tilt-stage>
         <span class="art-badge">${escapeHtml(game.highlight || 'Jogo de tabuleiro')}</span>
-        <img
-          src="${escapeHtml(cover.src || '')}"
-          alt="${escapeHtml(cover.alt || game.title)}"
-          class="art-box-img"
-          width="${escapeHtml(imgW)}"
-          height="${escapeHtml(imgH)}"
-          fetchpriority="high"
-        />
+        <div class="box-3d-rig box-3d-rig--box">
+          <img
+            src="${escapeHtml(cover.src || '')}"
+            alt="${escapeHtml(cover.alt || game.title)}"
+            class="art-box-img"
+            width="${escapeHtml(imgW)}"
+            height="${escapeHtml(imgH)}"
+            fetchpriority="high"
+          />
+        </div>
+        <div class="box-3d-glare" aria-hidden="true"></div>
         <span class="art-play-hint">${ICONS.play}<span>Abrir mesa</span></span>
       </div>
     `;
@@ -256,6 +263,63 @@
         </article>
       `;
     }).join('');
+  }
+
+  function initBoxTilt() {
+    if (prefersReducedMotion()) return;
+    if (window.matchMedia && window.matchMedia('(hover: none)').matches) return;
+
+    const stages = document.querySelectorAll('[data-tilt-stage]');
+    stages.forEach((stage) => {
+      let rafId = null;
+
+      function applyTilt(clientX, clientY) {
+        const rect = stage.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const nx = Math.max(-1, Math.min(1, ((clientX - rect.left) / rect.width) * 2 - 1));
+        const ny = Math.max(-1, Math.min(1, ((clientY - rect.top) / rect.height) * 2 - 1));
+
+        stage.classList.add('is-tilting');
+        stage.style.setProperty('--rx', `${(-ny * 12).toFixed(2)}deg`);
+        stage.style.setProperty('--ry', `${(nx * 14).toFixed(2)}deg`);
+        stage.style.setProperty('--sx', `${(-nx * 14).toFixed(1)}px`);
+        stage.style.setProperty('--sy', `${(12 - ny * 10).toFixed(1)}px`);
+        stage.style.setProperty('--gx', `${(((nx + 1) / 2) * 100).toFixed(1)}%`);
+        stage.style.setProperty('--gy', `${(((ny + 1) / 2) * 100).toFixed(1)}%`);
+        stage.style.setProperty('--bs', '1.06');
+      }
+
+      function resetTilt() {
+        if (rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+        stage.classList.remove('is-tilting');
+        stage.style.setProperty('--rx', '0deg');
+        stage.style.setProperty('--ry', '0deg');
+        stage.style.setProperty('--sx', '0px');
+        stage.style.setProperty('--sy', '12px');
+        stage.style.setProperty('--bs', '1');
+      }
+
+      stage.addEventListener('pointerenter', (event) => {
+        if (event.pointerType === 'touch') return;
+        applyTilt(event.clientX, event.clientY);
+      });
+
+      stage.addEventListener('pointermove', (event) => {
+        if (event.pointerType === 'touch') return;
+        const x = event.clientX;
+        const y = event.clientY;
+        if (rafId !== null) cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(() => {
+          applyTilt(x, y);
+          rafId = null;
+        });
+      });
+
+      stage.addEventListener('pointerleave', resetTilt);
+    });
   }
 
   function buildGameUrl(edition, roomCode) {
@@ -625,6 +689,7 @@
 
   function init() {
     renderCatalog();
+    initBoxTilt();
     bindEvents();
     applyUrlRoute(false);
   }
