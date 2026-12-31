@@ -3,17 +3,28 @@
 
   const GAMES = Array.isArray(window.MUNDO_GAMES) ? window.MUNDO_GAMES : [];
 
+  const ICONS = {
+    play: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>',
+    book: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
+    users: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+    clock: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+    badge: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></svg>',
+    cube: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>'
+  };
+
   const el = {
     homeView: document.getElementById('home-view'),
     gamesGrid: document.getElementById('games-grid'),
     gamesCountPill: document.getElementById('games-count-pill'),
 
     stageView: document.getElementById('stage-view'),
+    stageWorkspace: document.getElementById('stage-workspace'),
     stageGameTitle: document.getElementById('stage-game-title'),
     stageEditions: document.getElementById('stage-editions'),
     stageQuickSwitch: document.getElementById('stage-quick-switch'),
     stageLoader: document.getElementById('stage-loader'),
     stageFileWarning: document.getElementById('stage-file-warning'),
+    stageToast: document.getElementById('stage-toast'),
     gameIframe: document.getElementById('game-iframe'),
 
     btnBackHome: document.getElementById('btn-back-home'),
@@ -22,6 +33,7 @@
     btnCloseRules: document.getElementById('btn-close-rules'),
     btnFullscreen: document.getElementById('btn-fullscreen'),
     fullscreenLabel: document.getElementById('fullscreen-label'),
+    btnCopyLink: document.getElementById('btn-copy-link'),
     btnReloadGame: document.getElementById('btn-reload-game'),
     btnOpenExternal: document.getElementById('btn-open-external'),
 
@@ -38,7 +50,8 @@
   let activeRoomCode = '';
   let rulesOpen = false;
   let pseudoFullscreen = false;
-  let defaultTitle = document.title;
+  let toastTimer = null;
+  const defaultTitle = document.title;
 
   function escapeHtml(str) {
     return String(str)
@@ -49,23 +62,73 @@
       .replace(/'/g, '&#39;');
   }
 
+  function prefersReducedMotion() {
+    return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+
+  function withViewTransition(fn) {
+    if (typeof document.startViewTransition === 'function' && !prefersReducedMotion()) {
+      document.startViewTransition(fn);
+    } else {
+      fn();
+    }
+  }
+
+  function showToast(message) {
+    if (!el.stageToast) return;
+    el.stageToast.textContent = message;
+    el.stageToast.classList.add('is-visible');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      el.stageToast.classList.remove('is-visible');
+    }, 2400);
+  }
+
+  async function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch {
+        // Fallback below
+      }
+    }
+    try {
+      const area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      const ok = document.execCommand('copy');
+      document.body.removeChild(area);
+      return ok;
+    } catch {
+      return false;
+    }
+  }
+
   function renderCoverMarkup(game) {
     const cover = game.cover || {};
+    const imgW = cover.width || 1000;
+    const imgH = cover.height || 1000;
+
     if (cover.type === 'collage') {
       const cards = cover.cards || [];
       const tokens = cover.tokens || [];
       return `
         <div class="art-stage art-stage--collage">
-          <span class="art-badge">${escapeHtml(game.highlight || 'Jogo de Cartas')}</span>
+          <span class="art-badge">${escapeHtml(game.highlight || 'Jogo de cartas')}</span>
           <div class="collage-fan" aria-hidden="true">
-            ${cards[0] ? `<img src="${escapeHtml(cards[0])}" alt="" class="collage-card collage-card--left" loading="lazy" />` : ''}
-            ${cards[1] ? `<img src="${escapeHtml(cards[1])}" alt="" class="collage-card collage-card--center" loading="lazy" />` : ''}
-            ${cards[2] ? `<img src="${escapeHtml(cards[2])}" alt="" class="collage-card collage-card--right" loading="lazy" />` : ''}
-            ${tokens[0] ? `<img src="${escapeHtml(tokens[0])}" alt="" class="collage-token collage-token--0" loading="lazy" />` : ''}
-            ${tokens[1] ? `<img src="${escapeHtml(tokens[1])}" alt="" class="collage-token collage-token--2" loading="lazy" />` : ''}
-            ${tokens[2] ? `<img src="${escapeHtml(tokens[2])}" alt="" class="collage-token collage-token--5" loading="lazy" />` : ''}
+            ${cards[0] ? `<img src="${escapeHtml(cards[0])}" alt="" class="collage-card collage-card--left" width="224" height="314" fetchpriority="high" />` : ''}
+            ${cards[1] ? `<img src="${escapeHtml(cards[1])}" alt="" class="collage-card collage-card--center" width="224" height="314" fetchpriority="high" />` : ''}
+            ${cards[2] ? `<img src="${escapeHtml(cards[2])}" alt="" class="collage-card collage-card--right" width="224" height="314" fetchpriority="high" />` : ''}
+            ${tokens[0] ? `<img src="${escapeHtml(tokens[0])}" alt="" class="collage-token collage-token--0" width="96" height="96" fetchpriority="high" />` : ''}
+            ${tokens[1] ? `<img src="${escapeHtml(tokens[1])}" alt="" class="collage-token collage-token--2" width="96" height="96" fetchpriority="high" />` : ''}
+            ${tokens[2] ? `<img src="${escapeHtml(tokens[2])}" alt="" class="collage-token collage-token--5" width="96" height="96" fetchpriority="high" />` : ''}
           </div>
-          <span class="art-play-hint">▶ Abrir mesa</span>
+          <span class="art-play-hint">${ICONS.play}<span>Abrir mesa</span></span>
         </div>
       `;
     }
@@ -73,28 +136,32 @@
     if (cover.type === 'product') {
       return `
         <div class="art-stage art-stage--product">
-          <span class="art-badge">${escapeHtml(game.highlight || 'Jogo de Tabuleiro')}</span>
+          <span class="art-badge">${escapeHtml(game.highlight || 'Jogo de tabuleiro')}</span>
           <img
             src="${escapeHtml(cover.src || '')}"
             alt="${escapeHtml(cover.alt || game.title)}"
             class="art-product-img"
-            loading="lazy"
+            width="${escapeHtml(imgW)}"
+            height="${escapeHtml(imgH)}"
+            fetchpriority="high"
           />
-          <span class="art-play-hint">▶ Abrir mesa</span>
+          <span class="art-play-hint">${ICONS.play}<span>Abrir mesa</span></span>
         </div>
       `;
     }
 
     return `
       <div class="art-stage art-stage--box">
-        <span class="art-badge">${escapeHtml(game.highlight || 'Jogo de Tabuleiro')}</span>
+        <span class="art-badge">${escapeHtml(game.highlight || 'Jogo de tabuleiro')}</span>
         <img
           src="${escapeHtml(cover.src || '')}"
           alt="${escapeHtml(cover.alt || game.title)}"
           class="art-box-img"
-          loading="lazy"
+          width="${escapeHtml(imgW)}"
+          height="${escapeHtml(imgH)}"
+          fetchpriority="high"
         />
-        <span class="art-play-hint">▶ Abrir mesa</span>
+        <span class="art-play-hint">${ICONS.play}<span>Abrir mesa</span></span>
       </div>
     `;
   }
@@ -112,11 +179,31 @@
         .map((tag) => `<span class="tag-chip">${escapeHtml(tag)}</span>`)
         .join('');
 
-      const editionsHint =
+      const editionsHtml =
         game.editions && game.editions.length > 1
-          ? `<div class="game-card__editions-hint">Versões incluídas: ${game.editions
-              .map((ed) => escapeHtml(ed.label))
-              .join(' · ')}</div>`
+          ? `
+            <div class="game-card__editions">
+              <span>Também disponível:</span>
+              ${game.editions
+                .slice(1)
+                .map(
+                  (ed) => `
+                    <button
+                      type="button"
+                      class="edition-shortcut"
+                      data-action="play"
+                      data-game="${escapeHtml(game.id)}"
+                      data-edition="${escapeHtml(ed.id)}"
+                      title="${escapeHtml(ed.badge || ed.label)}"
+                    >
+                      ${ICONS.cube}
+                      <span>${escapeHtml(ed.label)}</span>
+                    </button>
+                  `
+                )
+                .join('')}
+            </div>
+          `
           : '';
 
       return `
@@ -133,15 +220,17 @@
 
           <div class="game-card__body">
             <div class="game-card__tags">${tagsHtml}</div>
-            <h3 class="game-card__title">${escapeHtml(game.title)}</h3>
+            <h2 class="game-card__title" translate="no">${escapeHtml(game.title)}</h2>
             <p class="game-card__tagline">${escapeHtml(game.tagline)}</p>
             <p class="game-card__desc">${escapeHtml(game.description)}</p>
 
             <div class="game-card__meta">
-              <span class="meta-item" title="Número de jogadores">👥 ${escapeHtml(game.players)}</span>
-              <span class="meta-item" title="Duração média">⏱ ${escapeHtml(game.duration)}</span>
-              <span class="meta-item" title="Idade recomendada">🎲 ${escapeHtml(game.age)}</span>
+              <span class="meta-item" title="Número de jogadores">${ICONS.users}<span>${escapeHtml(game.players)}</span></span>
+              <span class="meta-item" title="Duração média">${ICONS.clock}<span>${escapeHtml(game.duration)}</span></span>
+              <span class="meta-item" title="Idade recomendada">${ICONS.badge}<span>${escapeHtml(game.age)}</span></span>
             </div>
+
+            ${editionsHtml}
 
             <div class="game-card__actions">
               <button
@@ -150,8 +239,8 @@
                 data-action="play"
                 data-game="${escapeHtml(game.id)}"
               >
-                <span aria-hidden="true">▶</span>
-                <span>Jogar Agora</span>
+                ${ICONS.play}
+                <span>Jogar agora</span>
               </button>
               <button
                 type="button"
@@ -159,11 +248,10 @@
                 data-action="rules"
                 data-game="${escapeHtml(game.id)}"
               >
-                <span aria-hidden="true">📖</span>
+                ${ICONS.book}
                 <span>Regras</span>
               </button>
             </div>
-            ${editionsHint}
           </div>
         </article>
       `;
@@ -214,6 +302,7 @@
           type="button"
           class="pill-tab ${game.id === currentGame.id ? 'active' : ''}"
           data-switch-game="${escapeHtml(game.id)}"
+          translate="no"
         >
           ${escapeHtml(game.title)}
         </button>
@@ -263,9 +352,12 @@
     el.rulesDrawer.classList.toggle('is-open', rulesOpen);
     el.rulesDrawer.setAttribute('aria-hidden', rulesOpen ? 'false' : 'true');
     el.btnToggleRules.setAttribute('aria-expanded', rulesOpen ? 'true' : 'false');
+    if (el.stageWorkspace) {
+      el.stageWorkspace.classList.toggle('has-rules-open', rulesOpen);
+    }
 
-    const isMobileOrTablet = window.innerWidth <= 1024;
-    el.rulesBackdrop.classList.toggle('hidden', !(rulesOpen && isMobileOrTablet));
+    const isOverlayMode = window.innerWidth < 1120;
+    el.rulesBackdrop.classList.toggle('hidden', !(rulesOpen && isOverlayMode));
   }
 
   function syncHistory(game, edition, roomCode, replace = false) {
@@ -317,47 +409,64 @@
     const requestedEdition = editions.find((e) => e.id === options.editionId);
     const edition = requestedEdition || editions[0];
     const roomCode = typeof options.roomCode === 'string' ? options.roomCode.trim().toUpperCase() : '';
+    const wasHome = el.stageView.classList.contains('hidden');
 
     activeGame = game;
     activeEdition = edition;
     activeRoomCode = roomCode;
 
-    el.stageGameTitle.textContent = game.title;
-    document.title = `${game.title} — Mundo do Tabuleiro`;
+    const applyOpen = () => {
+      el.stageGameTitle.textContent = game.title;
+      document.title = `${game.title} — Mundo do Tabuleiro`;
 
-    renderEditionSwitcher(game, edition);
-    renderQuickSwitch(game);
-    renderQuickRules(game);
+      renderEditionSwitcher(game, edition);
+      renderQuickSwitch(game);
+      renderQuickRules(game);
 
-    document.body.classList.add('stage-active');
-    el.homeView.classList.add('hidden');
-    el.stageView.classList.remove('hidden');
+      document.body.classList.add('stage-active');
+      el.homeView.classList.add('hidden');
+      el.stageView.classList.remove('hidden');
 
-    setRulesOpen(Boolean(options.openRules));
-    loadEditionIntoFrame(game, edition, roomCode);
+      setRulesOpen(Boolean(options.openRules));
+      loadEditionIntoFrame(game, edition, roomCode);
 
-    if (!options.skipHistory) {
-      syncHistory(game, edition, roomCode, Boolean(options.replaceHistory));
+      if (!options.skipHistory) {
+        syncHistory(game, edition, roomCode, Boolean(options.replaceHistory));
+      }
+    };
+
+    if (wasHome && !options.skipTransition) {
+      withViewTransition(applyOpen);
+    } else {
+      applyOpen();
     }
   }
 
   function closeGame(options = {}) {
     exitFullscreenIfActive();
-    setRulesOpen(false);
 
-    activeGame = null;
-    activeEdition = null;
-    activeRoomCode = '';
+    const applyClose = () => {
+      setRulesOpen(false);
+      activeGame = null;
+      activeEdition = null;
+      activeRoomCode = '';
 
-    el.gameIframe.src = 'about:blank';
-    el.stageFileWarning.classList.add('hidden');
-    el.stageView.classList.add('hidden');
-    el.homeView.classList.remove('hidden');
-    document.body.classList.remove('stage-active');
-    document.title = defaultTitle;
+      el.gameIframe.src = 'about:blank';
+      el.stageFileWarning.classList.add('hidden');
+      el.stageView.classList.add('hidden');
+      el.homeView.classList.remove('hidden');
+      document.body.classList.remove('stage-active');
+      document.title = defaultTitle;
 
-    if (!options.skipHistory) {
-      syncHistory(null, null, '', Boolean(options.replaceHistory));
+      if (!options.skipHistory) {
+        syncHistory(null, null, '', Boolean(options.replaceHistory));
+      }
+    };
+
+    if (!options.skipTransition) {
+      withViewTransition(applyClose);
+    } else {
+      applyClose();
     }
   }
 
@@ -365,8 +474,9 @@
     const isNativeFs = document.fullscreenElement === el.stageView;
     const isFs = isNativeFs || pseudoFullscreen;
     el.stageView.classList.toggle('is-pseudo-fullscreen', pseudoFullscreen && !isNativeFs);
-    el.fullscreenLabel.textContent = isFs ? 'Sair da Tela Cheia' : 'Tela Cheia';
+    el.fullscreenLabel.textContent = isFs ? 'Sair' : 'Tela cheia';
     el.btnFullscreen.setAttribute('aria-pressed', isFs ? 'true' : 'false');
+    el.btnFullscreen.setAttribute('aria-label', isFs ? 'Sair da tela cheia' : 'Ativar tela cheia');
   }
 
   function exitFullscreenIfActive() {
@@ -397,7 +507,7 @@
         await el.stageView.requestFullscreen();
         return;
       } catch {
-        // Fallback para tela cheia via CSS se bloqueado pelo ambiente
+        // Fallback para tela cheia via CSS se bloqueado pelo navegador
       }
     }
 
@@ -416,6 +526,7 @@
         editionId: versao || undefined,
         roomCode: sala,
         skipHistory: !replaceHistory,
+        skipTransition: true,
         replaceHistory
       });
       return;
@@ -426,13 +537,14 @@
         editionId: '2d',
         roomCode: sala,
         skipHistory: !replaceHistory,
+        skipTransition: true,
         replaceHistory
       });
       return;
     }
 
     if (activeGame) {
-      closeGame({ skipHistory: true });
+      closeGame({ skipHistory: true, skipTransition: true });
     }
   }
 
@@ -441,8 +553,9 @@
       const trigger = event.target.closest('[data-action]');
       if (!trigger) return;
       const gameId = trigger.getAttribute('data-game');
+      const editionId = trigger.getAttribute('data-edition') || undefined;
       const action = trigger.getAttribute('data-action');
-      openGame(gameId, { openRules: action === 'rules' });
+      openGame(gameId, { editionId, openRules: action === 'rules' });
     });
 
     el.stageEditions.addEventListener('click', (event) => {
@@ -453,6 +566,7 @@
       openGame(activeGame.id, {
         editionId,
         openRules: rulesOpen,
+        skipTransition: true,
         roomCode: editionId === '2d' ? activeRoomCode : ''
       });
     });
@@ -462,7 +576,7 @@
       if (!btn) return;
       const gameId = btn.getAttribute('data-switch-game');
       if (activeGame && activeGame.id === gameId) return;
-      openGame(gameId, { openRules: rulesOpen });
+      openGame(gameId, { openRules: rulesOpen, skipTransition: true });
     });
 
     el.btnBackHome.addEventListener('click', () => closeGame());
@@ -473,6 +587,13 @@
     el.rulesBackdrop.addEventListener('click', () => setRulesOpen(false));
 
     el.btnFullscreen.addEventListener('click', () => toggleFullscreen());
+
+    if (el.btnCopyLink) {
+      el.btnCopyLink.addEventListener('click', async () => {
+        const ok = await copyText(window.location.href);
+        showToast(ok ? 'Link do jogo copiado!' : 'Copie o endereço na barra do navegador.');
+      });
+    }
 
     el.btnReloadGame.addEventListener('click', () => {
       if (!activeGame || !activeEdition) return;
@@ -493,8 +614,8 @@
 
     window.addEventListener('resize', () => {
       if (!rulesOpen) return;
-      const isMobileOrTablet = window.innerWidth <= 1024;
-      el.rulesBackdrop.classList.toggle('hidden', !isMobileOrTablet);
+      const isOverlayMode = window.innerWidth < 1120;
+      el.rulesBackdrop.classList.toggle('hidden', !isOverlayMode);
     });
 
     window.addEventListener('popstate', () => {

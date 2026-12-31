@@ -2,13 +2,13 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Mundo do Tabuleiro — Jogos de Tabuleiro Online</title>
   <meta
     name="description"
     content="Jogue direto no navegador os jogos de tabuleiro criados por Ênyo Saldanha — como ÍMPAR e Zero Two Five."
   />
-  <meta name="theme-color" content="#FAF6EF" />
+  <meta name="theme-color" content="#F7F3EB" />
   <meta property="og:title" content="Mundo do Tabuleiro" />
   <meta
     property="og:description"
@@ -20,21 +20,23 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="./css/style.css" />
 </head>
 <body>
+  <a href="#jogos" class="skip-link">Pular para os jogos</a>
+
   <!-- ==================== PÁGINA INICIAL (CATÁLOGO) ==================== -->
   <div id="home-view" class="home-view">
     <header class="site-header">
       <div class="container header-inner">
-        <a href="#topo" class="brand" aria-label="Mundo do Tabuleiro - Início">
-          <img src="./assets/favicon.svg" alt="" class="brand__icon" width="38" height="38" />
+        <a href="#topo" class="brand" aria-label="Mundo do Tabuleiro — Início">
+          <img src="./assets/favicon.svg" alt="" class="brand__icon" width="36" height="36" />
           <div class="brand__text">
-            <span class="brand__name">Mundo do Tabuleiro</span>
-            <span class="brand__domain">mundodotabuleiro.com.br</span>
+            <span class="brand__name" translate="no">Mundo do Tabuleiro</span>
+            <span class="brand__domain" translate="no">mundodotabuleiro.com.br</span>
           </div>
         </a>
 
@@ -46,30 +48,22 @@
     </header>
 
     <main id="topo">
-      <section class="hero">
-        <div class="container hero__inner">
-          <div class="hero__eyebrow">
-            <span class="eyebrow-dot" aria-hidden="true"></span>
-            <span>Jogos autorais direto no navegador</span>
+      <section class="intro-strip" aria-labelledby="hero-heading">
+        <div class="container intro-strip__inner">
+          <div class="intro-strip__copy">
+            <h1 id="hero-heading" class="intro-strip__title">Escolha um jogo e comece a partida</h1>
+            <p class="intro-strip__subtitle">
+              Jogos autorais de Ênyo Saldanha direto no navegador — contra a IA, na mesma mesa ou online.
+            </p>
           </div>
-          <h1 class="hero__title">Escolha um jogo e comece a partida</h1>
-          <p class="hero__subtitle">
-            Mesa pronta em um clique — jogue contra a IA, com amigos na mesma mesa ou em salas online,
-            com regras rápidas e manual oficial sempre à mão.
-          </p>
+          <div class="intro-strip__meta">
+            <span id="games-count-pill" class="count-pill">2 jogos disponíveis</span>
+          </div>
         </div>
       </section>
 
-      <section id="jogos" class="catalog-section" aria-labelledby="catalog-heading">
+      <section id="jogos" class="catalog-section" aria-label="Catálogo de jogos">
         <div class="container">
-          <div class="section-head">
-            <div>
-              <h2 id="catalog-heading" class="section-title">Nossos Jogos</h2>
-              <p class="section-sub">Clique em qualquer jogo para abrir a mesa e jogar na hora</p>
-            </div>
-            <span id="games-count-pill" class="count-pill">2 jogos disponíveis</span>
-          </div>
-
           <div id="games-grid" class="games-grid"></div>
         </div>
       </section>
@@ -77,65 +71,52 @@
       <section id="sobre" class="about-section" aria-labelledby="about-heading">
         <div class="container">
           <div class="about-card">
-            <div class="about-card__photo-wrap">
-              <img
-                src="./assets/enyo-saldanha.jpg"
-                alt="Foto de Ênyo Saldanha"
-                class="about-card__photo"
-                loading="lazy"
-              />
-            </div>
+            <figure class="about-card__figure">
+              <div class="about-card__photo-wrap">
+                <img
+                  src="./assets/enyo-saldanha.jpg"
+                  alt="Retrato de Ênyo Saldanha em evento de jogos de tabuleiro"
+                  class="about-card__photo"
+                  width="576"
+                  height="1024"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption class="about-card__caption">DOFF — Expositor</figcaption>
+            </figure>
 
             <div class="about-card__content">
-              <span class="about-card__kicker">Sobre o Criador</span>
-              <h2 id="about-heading" class="about-card__title">Ênyo Saldanha</h2>
+              <p class="about-card__kicker">Sobre o criador</p>
+              <h2 id="about-heading" class="about-card__title" translate="no">Ênyo Saldanha</h2>
               <p class="about-card__text">
-                O <strong>Mundo do Tabuleiro</strong> reúne os jogos de tabuleiro e cartas criados por
-                <strong>Ênyo Saldanha</strong> — incluindo projetos solo e criações em parceria com
-                outros designers. Tudo pronto para jogar direto no navegador, testar novas ideias e
-                reunir a galera na mesa ou online. Novos jogos chegam por aqui em breve!
+                O <strong translate="no">Mundo do Tabuleiro</strong> reúne as versões digitais dos jogos
+                criados por mim — tanto projetos solo quanto parcerias com outros game designers.
+                Abra a mesa em segundos, sem instalar nada, e acompanhe os próximos lançamentos.
               </p>
 
-              <div class="about-card__cta">
+              <div class="about-card__actions">
                 <a
                   href="https://www.instagram.com/enyo.bg/"
                   target="_blank"
                   rel="noopener noreferrer"
                   class="btn btn--instagram"
                 >
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
                     <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
                     <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
                   </svg>
-                  <span>Seguir no Instagram · @enyo.bg</span>
-                  <span aria-hidden="true">↗</span>
+                  <span>Seguir <span translate="no">@enyo.bg</span></span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7" />
+                    <path d="M7 7h10v10" />
+                  </svg>
                 </a>
               </div>
 
-              <div class="about-card__highlights">
-                <div class="mini-feature">
-                  <span class="mini-feature__icon" aria-hidden="true">⚡</span>
-                  <div>
-                    <strong>Clique e jogue</strong>
-                    <span>Sem cadastros ou downloads</span>
-                  </div>
-                </div>
-                <div class="mini-feature">
-                  <span class="mini-feature__icon" aria-hidden="true">📖</span>
-                  <div>
-                    <strong>Regras na tela</strong>
-                    <span>Resumo rápido + manual PDF</span>
-                  </div>
-                </div>
-                <div class="mini-feature">
-                  <span class="mini-feature__icon" aria-hidden="true">⛶</span>
-                  <div>
-                    <strong>Modo Tela Cheia</strong>
-                    <span>Foco total no tabuleiro</span>
-                  </div>
-                </div>
-              </div>
+              <p class="about-card__note">
+                Sem cadastro, com regras rápidas na tela e modo tela cheia.
+              </p>
             </div>
           </div>
         </div>
@@ -145,18 +126,19 @@
     <footer class="site-footer">
       <div class="container footer-inner">
         <div class="footer-brand">
-          <strong>Mundo do Tabuleiro</strong>
-          <span>·</span>
-          <span>mundodotabuleiro.com.br</span>
+          <strong translate="no">Mundo do Tabuleiro</strong>
+          <span class="footer-sep" aria-hidden="true">/</span>
+          <span translate="no">mundodotabuleiro.com.br</span>
         </div>
         <p class="footer-copy">
-          Jogos de <strong>Ênyo Saldanha</strong> ·
+          Jogos de <strong translate="no">Ênyo Saldanha</strong>
+          <span class="footer-sep" aria-hidden="true">/</span>
           <a
             href="https://www.instagram.com/enyo.bg/"
             target="_blank"
             rel="noopener noreferrer"
             class="footer-link"
-          >@enyo.bg no Instagram ↗</a>
+          ><span translate="no">@enyo.bg</span> no Instagram</a>
         </p>
       </div>
     </footer>
@@ -166,13 +148,15 @@
   <section id="stage-view" class="stage-view hidden" aria-label="Jogo em destaque">
     <header class="stage-toolbar">
       <div class="stage-toolbar__left">
-        <button id="btn-back-home" type="button" class="tool-btn tool-btn--ghost">
-          <span aria-hidden="true">←</span>
-          <span>Voltar aos Jogos</span>
+        <button id="btn-back-home" type="button" class="tool-btn tool-btn--ghost" aria-label="Voltar aos jogos">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m15 18-6-6 6-6" />
+          </svg>
+          <span class="tool-btn__label-back">Voltar aos jogos</span>
         </button>
 
         <div class="stage-identity">
-          <h2 id="stage-game-title" class="stage-game-title">Jogo</h2>
+          <h2 id="stage-game-title" class="stage-game-title" translate="no">Jogo</h2>
           <div id="stage-editions" class="edition-switcher hidden" role="group" aria-label="Versões do jogo"></div>
         </div>
       </div>
@@ -189,13 +173,34 @@
           aria-expanded="false"
           aria-controls="rules-drawer"
         >
-          <span aria-hidden="true">📖</span>
-          <span>Regras Rápidas</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+          </svg>
+          <span>Regras</span>
         </button>
 
-        <button id="btn-fullscreen" type="button" class="tool-btn tool-btn--primary">
-          <span aria-hidden="true">⛶</span>
-          <span id="fullscreen-label">Tela Cheia</span>
+        <button id="btn-fullscreen" type="button" class="tool-btn tool-btn--primary" aria-pressed="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 3H5a2 2 0 0 0-2 2v3" />
+            <path d="M21 8V5a2 2 0 0 0-2-2h-3" />
+            <path d="M3 16v3a2 2 0 0 0 2 2h3" />
+            <path d="M16 21h3a2 2 0 0 0 2-2v-3" />
+          </svg>
+          <span id="fullscreen-label">Tela cheia</span>
+        </button>
+
+        <button
+          id="btn-copy-link"
+          type="button"
+          class="tool-btn tool-btn--icon"
+          title="Copiar link do jogo"
+          aria-label="Copiar link do jogo"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+          </svg>
         </button>
 
         <button
@@ -205,7 +210,10 @@
           title="Recarregar jogo"
           aria-label="Recarregar jogo"
         >
-          ↻
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+            <path d="M3 3v5h5" />
+          </svg>
         </button>
 
         <a
@@ -217,21 +225,25 @@
           title="Abrir jogo em nova aba"
           aria-label="Abrir jogo em nova aba"
         >
-          ↗
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+            <polyline points="15 3 21 3 21 9" />
+            <line x1="10" y1="14" x2="21" y2="3" />
+          </svg>
         </a>
       </div>
     </header>
 
-    <div class="stage-workspace">
+    <div id="stage-workspace" class="stage-workspace">
       <div id="stage-frame-wrap" class="stage-frame-wrap">
         <div id="stage-loader" class="stage-loader" aria-live="polite">
           <div class="spinner" aria-hidden="true"></div>
-          <p>Preparando a mesa de jogo...</p>
+          <p>Preparando a mesa de jogo…</p>
         </div>
 
         <div id="stage-file-warning" class="stage-file-warning hidden" role="alert">
           <div class="file-warning-card">
-            <span class="file-warning-card__badge">Modo Arquivo Local detectado</span>
+            <span class="file-warning-card__badge">Modo arquivo local detectado</span>
             <h3>Abra pelo servidor local para jogar no computador</h3>
             <p>
               Você abriu o arquivo <code>index.html</code> diretamente do disco. Por segurança do
@@ -239,11 +251,11 @@
             </p>
             <p>
               Dê dois cliques no arquivo <strong><code>Abrir-Site-Local.bat</code></strong> na pasta do
-              projeto para abrir tudo funcionando perfeitamente! (Quando estiver publicado em
-              <strong>mundodotabuleiro.com.br</strong>, funciona direto ao clicar.)
+              projeto para abrir tudo funcionando perfeitamente. (Quando estiver publicado em
+              <strong translate="no">mundodotabuleiro.com.br</strong>, funciona direto ao clicar.)
             </p>
             <button id="btn-warning-back" type="button" class="btn btn--primary">
-              Voltar ao Catálogo
+              Voltar ao catálogo
             </button>
           </div>
         </div>
@@ -255,6 +267,8 @@
           allow="fullscreen; clipboard-write; autoplay"
           allowfullscreen
         ></iframe>
+
+        <div id="stage-toast" class="stage-toast" role="status" aria-live="polite"></div>
       </div>
 
       <div id="rules-backdrop" class="rules-backdrop hidden"></div>
@@ -262,8 +276,8 @@
       <aside id="rules-drawer" class="rules-drawer" aria-hidden="true" aria-label="Regras rápidas">
         <div class="rules-drawer__header">
           <div>
-            <span class="rules-drawer__kicker">Regras Rápidas</span>
-            <h3 id="rules-game-name" class="rules-drawer__title">Jogo</h3>
+            <span class="rules-drawer__kicker">Regras rápidas</span>
+            <h3 id="rules-game-name" class="rules-drawer__title" translate="no">Jogo</h3>
             <p id="rules-game-authors" class="rules-drawer__authors hidden"></p>
           </div>
           <button
@@ -273,7 +287,10 @@
             title="Fechar regras"
             aria-label="Fechar painel de regras"
           >
-            ✕
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
           </button>
         </div>
 
@@ -287,9 +304,13 @@
             rel="noopener"
             class="btn btn--primary btn--full"
           >
-            <span>📄</span>
-            <span>Abrir Manual Oficial (PDF)</span>
-            <span aria-hidden="true">↗</span>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="16" y1="13" x2="8" y2="13" />
+              <line x1="16" y1="17" x2="8" y2="17" />
+            </svg>
+            <span>Abrir manual oficial (PDF)</span>
           </a>
         </div>
       </aside>
