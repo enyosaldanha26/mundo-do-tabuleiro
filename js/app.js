@@ -2,6 +2,8 @@
   'use strict';
 
   const GAMES = Array.isArray(window.MUNDO_GAMES) ? window.MUNDO_GAMES : [];
+  const PLAYABLE_GAMES = GAMES.filter((g) => g.status !== 'coming-soon');
+  const UPCOMING_GAMES = GAMES.filter((g) => g.status === 'coming-soon');
 
   const ICONS = {
     play: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>',
@@ -9,13 +11,31 @@
     users: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
     clock: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
     badge: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></svg>',
-    cube: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>'
+    cube: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>',
+    arrowUpRight: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>'
+  };
+
+  const MYSTERY_ICONS = {
+    shield: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 6-6"/><path d="m15 12-6-6"/></svg>',
+    move: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 9 2 12 5 15"/><polyline points="9 5 12 2 15 5"/><polyline points="15 19 12 22 9 19"/><polyline points="19 9 22 12 19 15"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="12" y1="2" x2="12" y2="22"/></svg>',
+    radar: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><line x1="12" y1="3" x2="12" y2="12"/><line x1="12" y1="12" x2="18.3" y2="18.3"/></svg>',
+    spark: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>',
+    box: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>'
   };
 
   const el = {
     homeView: document.getElementById('home-view'),
+    playableBlock: document.getElementById('playable-block'),
+    upcomingBlock: document.getElementById('upcoming-block'),
     gamesGrid: document.getElementById('games-grid'),
-    gamesCountPill: document.getElementById('games-count-pill'),
+    upcomingGrid: document.getElementById('upcoming-grid'),
+    upcomingCountBadge: document.getElementById('upcoming-count-badge'),
+
+    catalogFilters: document.getElementById('catalog-filters'),
+    countAll: document.getElementById('count-all'),
+    countPlayable: document.getElementById('count-playable'),
+    countSoon: document.getElementById('count-soon'),
+    btnInstallApp: document.getElementById('btn-install-app'),
 
     stageView: document.getElementById('stage-view'),
     stageWorkspace: document.getElementById('stage-workspace'),
@@ -33,9 +53,18 @@
     btnCloseRules: document.getElementById('btn-close-rules'),
     btnFullscreen: document.getElementById('btn-fullscreen'),
     fullscreenLabel: document.getElementById('fullscreen-label'),
+    btnQrCode: document.getElementById('btn-qr-code'),
     btnCopyLink: document.getElementById('btn-copy-link'),
     btnReloadGame: document.getElementById('btn-reload-game'),
     btnOpenExternal: document.getElementById('btn-open-external'),
+
+    qrDialog: document.getElementById('qr-dialog'),
+    qrDialogSubtitle: document.getElementById('qr-dialog-subtitle'),
+    qrCodeBox: document.getElementById('qr-code-box'),
+    qrUrlText: document.getElementById('qr-url-text'),
+    btnCloseQr: document.getElementById('btn-close-qr'),
+    btnQrCopy: document.getElementById('btn-qr-copy'),
+    btnQrDone: document.getElementById('btn-qr-done'),
 
     rulesBackdrop: document.getElementById('rules-backdrop'),
     rulesDrawer: document.getElementById('rules-drawer'),
@@ -51,6 +80,7 @@
   let rulesOpen = false;
   let pseudoFullscreen = false;
   let toastTimer = null;
+  let deferredInstallPrompt = null;
   const defaultTitle = document.title;
 
   function escapeHtml(str) {
@@ -174,95 +204,152 @@
   }
 
   function renderCatalog() {
-    if (!el.gamesGrid) return;
+    if (el.countAll) el.countAll.textContent = String(GAMES.length);
+    if (el.countPlayable) el.countPlayable.textContent = String(PLAYABLE_GAMES.length);
+    if (el.countSoon) el.countSoon.textContent = String(UPCOMING_GAMES.length);
 
-    if (el.gamesCountPill) {
-      el.gamesCountPill.textContent =
-        GAMES.length === 1 ? '1 jogo disponível' : `${GAMES.length} jogos disponíveis`;
+    if (el.upcomingCountBadge) {
+      el.upcomingCountBadge.textContent =
+        UPCOMING_GAMES.length === 1 ? '1 projeto' : `${UPCOMING_GAMES.length} projetos`;
     }
 
-    el.gamesGrid.innerHTML = GAMES.map((game) => {
-      const tagsHtml = (game.tags || [])
-        .map((tag) => `<span class="tag-chip">${escapeHtml(tag)}</span>`)
-        .join('');
+    if (el.gamesGrid) {
+      el.gamesGrid.innerHTML = PLAYABLE_GAMES.map((game) => {
+        const tagsHtml = (game.tags || [])
+          .map((tag) => `<span class="tag-chip">${escapeHtml(tag)}</span>`)
+          .join('');
 
-      const editionsHtml =
-        game.editions && game.editions.length > 1
-          ? `
-            <div class="game-card__editions">
-              <span>Também disponível:</span>
-              ${game.editions
-                .slice(1)
-                .map(
-                  (ed) => `
-                    <button
-                      type="button"
-                      class="edition-shortcut"
-                      data-action="play"
-                      data-game="${escapeHtml(game.id)}"
-                      data-edition="${escapeHtml(ed.id)}"
-                      title="${escapeHtml(ed.badge || ed.label)}"
-                    >
-                      ${ICONS.cube}
-                      <span>${escapeHtml(ed.label)}</span>
-                    </button>
-                  `
-                )
-                .join('')}
+        const editionsHtml =
+          game.editions && game.editions.length > 1
+            ? `
+              <div class="game-card__editions">
+                <span>Também disponível:</span>
+                ${game.editions
+                  .slice(1)
+                  .map(
+                    (ed) => `
+                      <button
+                        type="button"
+                        class="edition-shortcut"
+                        data-action="play"
+                        data-game="${escapeHtml(game.id)}"
+                        data-edition="${escapeHtml(ed.id)}"
+                        title="${escapeHtml(ed.badge || ed.label)}"
+                      >
+                        ${ICONS.cube}
+                        <span>${escapeHtml(ed.label)}</span>
+                      </button>
+                    `
+                  )
+                  .join('')}
+              </div>
+            `
+            : '';
+
+        return `
+          <article class="game-card" data-game-id="${escapeHtml(game.id)}">
+            <button
+              type="button"
+              class="game-card__art-btn"
+              data-action="play"
+              data-game="${escapeHtml(game.id)}"
+              aria-label="Jogar ${escapeHtml(game.title)}"
+            >
+              ${renderCoverMarkup(game)}
+            </button>
+
+            <div class="game-card__body">
+              <div class="game-card__tags">${tagsHtml}</div>
+              <h2 class="game-card__title" translate="no">${escapeHtml(game.title)}</h2>
+              <p class="game-card__tagline">${escapeHtml(game.tagline)}</p>
+              <p class="game-card__desc">${escapeHtml(game.description)}</p>
+
+              <div class="game-card__meta">
+                <span class="meta-item" title="Número de jogadores">${ICONS.users}<span>${escapeHtml(game.players)}</span></span>
+                <span class="meta-item" title="Duração média">${ICONS.clock}<span>${escapeHtml(game.duration)}</span></span>
+                <span class="meta-item" title="Idade recomendada">${ICONS.badge}<span>${escapeHtml(game.age)}</span></span>
+              </div>
+
+              ${editionsHtml}
+
+              <div class="game-card__actions">
+                <button
+                  type="button"
+                  class="btn btn--primary btn--grow"
+                  data-action="play"
+                  data-game="${escapeHtml(game.id)}"
+                >
+                  ${ICONS.play}
+                  <span>Jogar agora</span>
+                </button>
+                <button
+                  type="button"
+                  class="btn btn--secondary"
+                  data-action="rules"
+                  data-game="${escapeHtml(game.id)}"
+                >
+                  ${ICONS.book}
+                  <span>Regras</span>
+                </button>
+              </div>
             </div>
-          `
-          : '';
+          </article>
+        `;
+      }).join('');
+    }
 
-      return `
-        <article class="game-card" data-game-id="${escapeHtml(game.id)}">
-          <button
-            type="button"
-            class="game-card__art-btn"
-            data-action="play"
-            data-game="${escapeHtml(game.id)}"
-            aria-label="Jogar ${escapeHtml(game.title)}"
-          >
-            ${renderCoverMarkup(game)}
-          </button>
-
-          <div class="game-card__body">
-            <div class="game-card__tags">${tagsHtml}</div>
-            <h2 class="game-card__title" translate="no">${escapeHtml(game.title)}</h2>
-            <p class="game-card__tagline">${escapeHtml(game.tagline)}</p>
-            <p class="game-card__desc">${escapeHtml(game.description)}</p>
-
-            <div class="game-card__meta">
-              <span class="meta-item" title="Número de jogadores">${ICONS.users}<span>${escapeHtml(game.players)}</span></span>
-              <span class="meta-item" title="Duração média">${ICONS.clock}<span>${escapeHtml(game.duration)}</span></span>
-              <span class="meta-item" title="Idade recomendada">${ICONS.badge}<span>${escapeHtml(game.age)}</span></span>
+    if (el.upcomingGrid) {
+      el.upcomingGrid.innerHTML = UPCOMING_GAMES.map((game) => {
+        const theme = escapeHtml(game.theme || 'amber');
+        const iconSvg = MYSTERY_ICONS[game.icon] || MYSTERY_ICONS.box;
+        return `
+          <article class="mystery-card" data-game-id="${escapeHtml(game.id)}">
+            <div class="mystery-stage mystery-stage--${theme}" data-tilt-stage>
+              <span class="mystery-badge">EM BREVE</span>
+              <div class="mystery-emblem">${iconSvg}</div>
             </div>
-
-            ${editionsHtml}
-
-            <div class="game-card__actions">
-              <button
-                type="button"
-                class="btn btn--primary btn--grow"
-                data-action="play"
-                data-game="${escapeHtml(game.id)}"
+            <div class="mystery-card__body">
+              <h3 class="mystery-card__title" translate="no">${escapeHtml(game.title)}</h3>
+              <p class="mystery-card__text">${escapeHtml(game.teaser || 'Em desenvolvimento.')}</p>
+              <a
+                href="https://www.instagram.com/enyo.bg/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mystery-card__link"
               >
-                ${ICONS.play}
-                <span>Jogar agora</span>
-              </button>
-              <button
-                type="button"
-                class="btn btn--secondary"
-                data-action="rules"
-                data-game="${escapeHtml(game.id)}"
-              >
-                ${ICONS.book}
-                <span>Regras</span>
-              </button>
+                <span>Acompanhar <span translate="no">@enyo.bg</span></span>
+                ${ICONS.arrowUpRight}
+              </a>
             </div>
-          </div>
-        </article>
-      `;
-    }).join('');
+          </article>
+        `;
+      }).join('');
+
+      if (el.upcomingBlock) {
+        el.upcomingBlock.classList.toggle('hidden', UPCOMING_GAMES.length === 0);
+      }
+    }
+  }
+
+  function applyFilter(filterKey) {
+    if (!el.catalogFilters) return;
+    const valid = ['all', 'playable', 'coming-soon'].includes(filterKey) ? filterKey : 'all';
+
+    el.catalogFilters.querySelectorAll('[data-filter]').forEach((btn) => {
+      const active = btn.getAttribute('data-filter') === valid;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+
+    if (el.playableBlock) {
+      const showPlayable = valid === 'all' || valid === 'playable';
+      el.playableBlock.classList.toggle('hidden', !showPlayable);
+    }
+
+    if (el.upcomingBlock) {
+      const showSoon = (valid === 'all' || valid === 'coming-soon') && UPCOMING_GAMES.length > 0;
+      el.upcomingBlock.classList.toggle('hidden', !showSoon);
+    }
   }
 
   function initBoxTilt() {
@@ -354,13 +441,13 @@
   }
 
   function renderQuickSwitch(currentGame) {
-    if (GAMES.length <= 1) {
+    if (PLAYABLE_GAMES.length <= 1) {
       el.stageQuickSwitch.classList.add('hidden');
       return;
     }
 
     el.stageQuickSwitch.classList.remove('hidden');
-    el.stageQuickSwitch.innerHTML = GAMES.map(
+    el.stageQuickSwitch.innerHTML = PLAYABLE_GAMES.map(
       (game) => `
         <button
           type="button"
@@ -424,6 +511,43 @@
     el.rulesBackdrop.classList.toggle('hidden', !(rulesOpen && isOverlayMode));
   }
 
+  function openQrDialog() {
+    if (!el.qrDialog || !activeGame) return;
+    const shareUrl = window.location.href;
+    const edLabel =
+      activeEdition && activeGame.editions && activeGame.editions.length > 1
+        ? ` · ${activeEdition.label}`
+        : '';
+
+    if (el.qrDialogSubtitle) {
+      el.qrDialogSubtitle.textContent = `${activeGame.title}${edLabel}`;
+    }
+    if (el.qrUrlText) {
+      el.qrUrlText.textContent = shareUrl;
+    }
+
+    if (el.qrCodeBox) {
+      if (typeof window.qrcode === 'function') {
+        const qr = window.qrcode(0, 'M');
+        qr.addData(shareUrl);
+        qr.make();
+        el.qrCodeBox.innerHTML = qr.createSvgTag({ scalable: true, margin: 0 });
+      } else {
+        el.qrCodeBox.textContent = 'QR Code indisponível offline.';
+      }
+    }
+
+    if (typeof el.qrDialog.showModal === 'function') {
+      if (!el.qrDialog.open) el.qrDialog.showModal();
+    }
+  }
+
+  function closeQrDialog() {
+    if (el.qrDialog && el.qrDialog.open && typeof el.qrDialog.close === 'function') {
+      el.qrDialog.close();
+    }
+  }
+
   function syncHistory(game, edition, roomCode, replace = false) {
     if (window.location.protocol === 'file:') return;
     const url = new URL(window.location.href);
@@ -466,7 +590,7 @@
   }
 
   function openGame(gameId, options = {}) {
-    const game = GAMES.find((g) => g.id === gameId);
+    const game = PLAYABLE_GAMES.find((g) => g.id === gameId);
     if (!game) return;
 
     const editions = game.editions || [];
@@ -507,6 +631,7 @@
   }
 
   function closeGame(options = {}) {
+    closeQrDialog();
     exitFullscreenIfActive();
 
     const applyClose = () => {
@@ -585,7 +710,7 @@
     const versao = (params.get('versao') || '').trim().toLowerCase();
     const sala = (params.get('sala') || '').trim().toUpperCase();
 
-    if (jogo && GAMES.some((g) => g.id === jogo)) {
+    if (jogo && PLAYABLE_GAMES.some((g) => g.id === jogo)) {
       openGame(jogo, {
         editionId: versao || undefined,
         roomCode: sala,
@@ -612,15 +737,57 @@
     }
   }
 
-  function bindEvents() {
-    el.gamesGrid.addEventListener('click', (event) => {
-      const trigger = event.target.closest('[data-action]');
-      if (!trigger) return;
-      const gameId = trigger.getAttribute('data-game');
-      const editionId = trigger.getAttribute('data-edition') || undefined;
-      const action = trigger.getAttribute('data-action');
-      openGame(gameId, { editionId, openRules: action === 'rules' });
+  function registerPwa() {
+    const isHttp = window.location.protocol === 'http:' || window.location.protocol === 'https:';
+    if (isHttp && 'serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+    }
+
+    window.addEventListener('beforeinstallprompt', (event) => {
+      event.preventDefault();
+      deferredInstallPrompt = event;
+      if (el.btnInstallApp) {
+        el.btnInstallApp.classList.remove('hidden');
+      }
     });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      if (el.btnInstallApp) {
+        el.btnInstallApp.classList.add('hidden');
+      }
+    });
+
+    if (el.btnInstallApp) {
+      el.btnInstallApp.addEventListener('click', async () => {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice.catch(() => {});
+        deferredInstallPrompt = null;
+        el.btnInstallApp.classList.add('hidden');
+      });
+    }
+  }
+
+  function bindEvents() {
+    if (el.catalogFilters) {
+      el.catalogFilters.addEventListener('click', (event) => {
+        const btn = event.target.closest('[data-filter]');
+        if (!btn) return;
+        applyFilter(btn.getAttribute('data-filter'));
+      });
+    }
+
+    if (el.gamesGrid) {
+      el.gamesGrid.addEventListener('click', (event) => {
+        const trigger = event.target.closest('[data-action]');
+        if (!trigger) return;
+        const gameId = trigger.getAttribute('data-game');
+        const editionId = trigger.getAttribute('data-edition') || undefined;
+        const action = trigger.getAttribute('data-action');
+        openGame(gameId, { editionId, openRules: action === 'rules' });
+      });
+    }
 
     el.stageEditions.addEventListener('click', (event) => {
       const btn = event.target.closest('[data-edition]');
@@ -652,6 +819,29 @@
 
     el.btnFullscreen.addEventListener('click', () => toggleFullscreen());
 
+    if (el.btnQrCode) {
+      el.btnQrCode.addEventListener('click', () => openQrDialog());
+    }
+    if (el.btnCloseQr) {
+      el.btnCloseQr.addEventListener('click', () => closeQrDialog());
+    }
+    if (el.btnQrDone) {
+      el.btnQrDone.addEventListener('click', () => closeQrDialog());
+    }
+    if (el.btnQrCopy) {
+      el.btnQrCopy.addEventListener('click', async () => {
+        const ok = await copyText(window.location.href);
+        showToast(ok ? 'Link do jogo copiado!' : 'Copie o endereço na barra do navegador.');
+      });
+    }
+    if (el.qrDialog) {
+      el.qrDialog.addEventListener('click', (event) => {
+        if (event.target === el.qrDialog) {
+          closeQrDialog();
+        }
+      });
+    }
+
     if (el.btnCopyLink) {
       el.btnCopyLink.addEventListener('click', async () => {
         const ok = await copyText(window.location.href);
@@ -671,7 +861,7 @@
     document.addEventListener('fullscreenchange', updateFullscreenUI);
 
     document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && rulesOpen) {
+      if (event.key === 'Escape' && rulesOpen && !(el.qrDialog && el.qrDialog.open)) {
         setRulesOpen(false);
       }
     });
@@ -689,8 +879,10 @@
 
   function init() {
     renderCatalog();
+    applyFilter('all');
     initBoxTilt();
     bindEvents();
+    registerPwa();
     applyUrlRoute(false);
   }
 

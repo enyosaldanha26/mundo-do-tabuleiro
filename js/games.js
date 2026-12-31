@@ -1,15 +1,19 @@
 /**
  * Catálogo de jogos do portal Mundo do Tabuleiro (mundodotabuleiro.com.br).
  *
- * COMO ADICIONAR UM NOVO JOGO:
- * 1. Copie a pasta do seu jogo web para dentro da pasta do projeto (ex.: ./meu_jogo/).
- * 2. Adicione um novo objeto neste array `window.MUNDO_GAMES` seguindo o modelo abaixo.
+ * COMO ATIVAR UM JOGO "EM BREVE" OU ADICIONAR UM NOVO:
+ * 1. Copie a pasta do jogo web para dentro da pasta do projeto (ex.: ./gladiadores/).
+ * 2. Neste array `window.MUNDO_GAMES`, mude `status` de `'coming-soon'` para `'playable'`
+ *    e preencha `tagline`, `description`, `players`, `duration`, `age`, `tags`, `cover`,
+ *    `editions` e `quickRules` seguindo o modelo de `impar` ou `zero-two-five`.
  *    Cada jogo pode informar seus próprios `authors` (criação solo ou em parceria).
- *    O card, o palco em tela cheia e as regras rápidas aparecem automaticamente!
+ *    Os cards, os contadores de filtro, o QR Code, o palco em tela cheia e as regras
+ *    rápidas atualizam automaticamente!
  */
 window.MUNDO_GAMES = [
   {
     id: 'impar',
+    status: 'playable',
     title: 'ÍMPAR',
     tagline: 'Estratégia e dedução às cegas — quem fizer menos pontos vence.',
     description:
@@ -79,6 +83,7 @@ window.MUNDO_GAMES = [
   },
   {
     id: 'zero-two-five',
+    status: 'playable',
     title: 'Zero Two Five',
     tagline: 'Pedra, Papel, Tesoura… na medida certa!',
     description:
@@ -142,5 +147,39 @@ window.MUNDO_GAMES = [
         text: 'A rodada passa a ter <strong>11 disputas</strong> e, antes de jogar em qualquer disputa, você deve baixar 1 carta virada para cima como seu <strong>Palpite</strong> (Pedra = 0, Tesoura = 2, Papel = 5). Você só ganha a ficha se acertar exatamente a quantidade do seu palpite!'
       }
     ]
+  },
+
+  /* ==================== PRÓXIMOS JOGOS (EM BREVE) ==================== */
+  {
+    id: 'gladiadores',
+    status: 'coming-soon',
+    title: 'Gladiadores',
+    theme: 'crimson',
+    icon: 'shield',
+    teaser: 'Em desenvolvimento — novo jogo autoral chegando ao catálogo.'
+  },
+  {
+    id: 'arreda',
+    status: 'coming-soon',
+    title: 'Arreda',
+    theme: 'amber',
+    icon: 'move',
+    teaser: 'Em desenvolvimento — novo jogo autoral chegando ao catálogo.'
+  },
+  {
+    id: 'intercepte',
+    status: 'coming-soon',
+    title: 'Intercepte',
+    theme: 'cyan',
+    icon: 'radar',
+    teaser: 'Em desenvolvimento — novo jogo autoral chegando ao catálogo.'
+  },
+  {
+    id: 'click',
+    status: 'coming-soon',
+    title: 'Click!',
+    theme: 'magenta',
+    icon: 'spark',
+    teaser: 'Em desenvolvimento — novo jogo autoral chegando ao catálogo.'
   }
 ];

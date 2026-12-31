@@ -15,19 +15,21 @@ Este site é **100% estático** (HTML, CSS e JavaScript puro), então funciona s
 
 ---
 
-## 2. Como adicionar novos jogos no futuro
+## 2. Como ativar os jogos "Em breve" ou adicionar novos jogos
 
-Quando criar um novo jogo web:
+Os jogos **Gladiadores**, **Arreda**, **Intercepte** e **Click!** já estão cadastrados no catálogo como `status: 'coming-soon'`. Quando um jogo ficar pronto para jogar no navegador:
 
-1. Copie a pasta do novo jogo para dentro da pasta `mundo_do_tabuleiro/` (por exemplo, `mundo_do_tabuleiro/meu_novo_jogo/`).
-2. Abra o arquivo `js/games.js` e adicione um novo bloco dentro de `window.MUNDO_GAMES = [ ... ]`, copiando o modelo de `impar` ou `zero-two-five`:
-   - `id`: identificador único sem espaços (ex.: `'meu-jogo'`), usado na URL `?jogo=meu-jogo`
-   - `title`, `tagline`, `description`, `players`, `duration`, `age`, `tags`, `highlight`
-   - `cover`: caminho da imagem de capa
+1. Copie a pasta do jogo para dentro de `mundo_do_tabuleiro/` (por exemplo, `mundo_do_tabuleiro/gladiadores/`).
+2. Abra o arquivo `js/games.js`, localize o bloco do jogo em `window.MUNDO_GAMES`, mude `status: 'coming-soon'` para `status: 'playable'` e preencha:
+   - `tagline`, `description`, `players`, `duration`, `age`, `tags`, `highlight`, `authors`
+   - `cover`: caminho da imagem de capa (`type: 'box'` ou `type: 'product'`)
    - `manualPdf`: caminho do manual PDF (se houver)
    - `editions`: lista com `{ id, label, badge, url }` apontando para o `index.html` do jogo
-   - `quickRules`: seções do resumo rápido exibido na gaveta **Regras Rápidas**
-3. Salve o `js/games.js` — o novo jogo já aparece automaticamente na página inicial, no seletor rápido do palco e nas URLs!
+   - `quickRules`: seções do resumo rápido exibido na gaveta **Regras rápidas**
+3. Salve o `js/games.js` — o jogo sobe automaticamente para a área **Jogáveis**, atualiza os contadores dos filtros, ganha palco em tela cheia e QR Code próprio!
+
+> **Quando ativar o domínio `mundodotabuleiro.com.br`:**
+> No `index.html`, atualize `og:url`, `og:image` e `twitter:image` para `https://mundodotabuleiro.com.br/` e `https://mundodotabuleiro.com.br/assets/og-cover.png`.
 
 ---
 

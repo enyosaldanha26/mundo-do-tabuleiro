@@ -15,7 +15,20 @@
     content="Escolha um jogo e comece a partida direto no navegador — mundodotabuleiro.com.br"
   />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://mundodotabuleiro.com.br/" />
+  <meta property="og:url" content="https://enyosaldanha26.github.io/mundo-do-tabuleiro/" />
+  <meta property="og:image" content="https://enyosaldanha26.github.io/mundo-do-tabuleiro/assets/og-cover.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Mundo do Tabuleiro — ÍMPAR, Zero Two Five e próximos lançamentos de Ênyo Saldanha" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Mundo do Tabuleiro" />
+  <meta name="twitter:description" content="Jogos de tabuleiro autorais de Ênyo Saldanha direto no navegador." />
+  <meta name="twitter:image" content="https://enyosaldanha26.github.io/mundo-do-tabuleiro/assets/og-cover.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Mundo do Tabuleiro" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./assets/icon-192.png" />
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -41,6 +54,14 @@
         </a>
 
         <nav class="site-nav" aria-label="Navegação principal">
+          <button id="btn-install-app" type="button" class="btn-install-app hidden">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span>Instalar app</span>
+          </button>
           <a href="#jogos" class="nav-link">Jogos</a>
           <a href="#sobre" class="nav-link">Sobre</a>
         </nav>
@@ -58,18 +79,49 @@
           </div>
 
           <div class="intro-strip__meta">
-            <svg class="intro-deco" width="44" height="34" viewBox="0 0 44 34" fill="none" aria-hidden="true">
-              <polygon points="14,3 27,27 1,27" fill="#00AEEF" stroke="#121212" stroke-width="2.6" stroke-linejoin="round" />
-              <circle cx="33" cy="20" r="8.5" fill="#F24C9A" stroke="#121212" stroke-width="2.6" />
-            </svg>
-            <span id="games-count-pill" class="count-pill">2 jogos disponíveis</span>
+            <div id="catalog-filters" class="filter-bar" role="group" aria-label="Filtrar jogos por status">
+              <button type="button" class="filter-pill active" data-filter="all" aria-pressed="true">
+                <span>Todos</span>
+                <span class="filter-count" id="count-all">6</span>
+              </button>
+              <button type="button" class="filter-pill" data-filter="playable" aria-pressed="false">
+                <span>Jogáveis</span>
+                <span class="filter-count" id="count-playable">2</span>
+              </button>
+              <button type="button" class="filter-pill" data-filter="coming-soon" aria-pressed="false">
+                <span>Em breve</span>
+                <span class="filter-count" id="count-soon">4</span>
+              </button>
+            </div>
           </div>
         </div>
       </section>
 
       <section id="jogos" class="catalog-section" aria-label="Catálogo de jogos">
         <div class="container">
-          <div id="games-grid" class="games-grid"></div>
+          <div id="playable-block" class="playable-block">
+            <div id="games-grid" class="games-grid"></div>
+          </div>
+
+          <div id="upcoming-block" class="upcoming-block">
+            <div class="upcoming-head">
+              <div>
+                <h2 class="upcoming-head__title">Em breve no catálogo</h2>
+                <p class="upcoming-head__sub">
+                  Próximos jogos em criação — acompanhe os bastidores no
+                  <a
+                    href="https://www.instagram.com/enyo.bg/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="footer-link"
+                    translate="no"
+                  >@enyo.bg</a>.
+                </p>
+              </div>
+              <span id="upcoming-count-badge" class="upcoming-badge">4 projetos</span>
+            </div>
+            <div id="upcoming-grid" class="upcoming-grid"></div>
+          </div>
         </div>
       </section>
 
@@ -195,6 +247,24 @@
             <path d="M16 21h3a2 2 0 0 0 2-2v-3" />
           </svg>
           <span id="fullscreen-label">Tela cheia</span>
+        </button>
+
+        <button
+          id="btn-qr-code"
+          type="button"
+          class="tool-btn tool-btn--icon"
+          title="QR Code para abrir no celular"
+          aria-label="Abrir QR Code do jogo"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1" />
+            <rect x="14" y="3" width="7" height="7" rx="1" />
+            <rect x="3" y="14" width="7" height="7" rx="1" />
+            <path d="M14 14h3v3h-3z" />
+            <path d="M20 14h1v1" />
+            <path d="M14 20h1v1" />
+            <path d="M18 18h3v3h-3z" />
+          </svg>
         </button>
 
         <button
@@ -324,7 +394,44 @@
     </div>
   </section>
 
+  <dialog id="qr-dialog" class="qr-dialog" aria-labelledby="qr-dialog-title">
+    <div class="qr-dialog__header">
+      <div>
+        <span class="qr-dialog__kicker">Compartilhar na mesa</span>
+        <h3 id="qr-dialog-title" class="qr-dialog__title">Abrir no celular</h3>
+        <p id="qr-dialog-subtitle" class="qr-dialog__sub" translate="no"></p>
+      </div>
+      <button
+        id="btn-close-qr"
+        type="button"
+        class="tool-btn tool-btn--icon"
+        aria-label="Fechar QR Code"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="qr-dialog__body">
+      <div id="qr-code-box" class="qr-code-box" role="img" aria-label="QR Code do link do jogo"></div>
+      <p class="qr-dialog__hint">Aponte a câmera do celular para entrar direto neste jogo.</p>
+      <p id="qr-url-text" class="qr-url-text"></p>
+    </div>
+
+    <div class="qr-dialog__footer">
+      <button id="btn-qr-copy" type="button" class="btn btn--primary btn--grow">
+        Copiar link
+      </button>
+      <button id="btn-qr-done" type="button" class="btn btn--secondary">
+        Fechar
+      </button>
+    </div>
+  </dialog>
+
   <script src="./js/games.js" defer></script>
+  <script src="./js/vendor/qrcode.min.js" defer></script>
   <script src="./js/app.js" defer></script>
 </body>
 </html>
